@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>¿Quieres ser mi San Valentín? 💙</title>
+
+<style>
+body {
+  margin: 0;
+  background: #0b1d3a;
+  color: white;
+  font-family: Arial, sans-serif;
+  overflow: hidden;
+}
+
+/* pantalla */
+.screen {
+  min-height: 100vh;
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.screen.active {
+  display: flex;
+}
+
+h1 {
+  margin-bottom: 15px;
+}
+
+p {
+  max-width: 300px;
+}
+
+img {
+  width: 220px;
+  margin: 20px 0;
+}
+
+button {
+  font-size: 20px;
+  padding: 12px 25px;
+  margin: 10px;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+}
+
+#yes {
+  background: #4da6ff;
+  color: white;
+  transition: transform 0.3s;
+}
+
+#no {
+  background: #555;
+  color: white;
+}
+
+/* animalitos */
+.animal {
+  position: absolute;
+  font-size: 26px;
+  animation: float 6s infinite;
+  pointer-events: none;
+}
+
+@keyframes float {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(-20px); }
+  100% { transform: translateY(0); }
+}
+
+/* corazones */
+.heart {
+  position: absolute;
+  font-size: 24px;
+  animation: rise 3s forwards;
+  pointer-events: none;
+}
+
+@keyframes rise {
+  from { opacity: 1; transform: translateY(0); }
+  to { opacity: 0; transform: translateY(-120px); }
+}
+</style>
+</head>
+
+<body>
+
+<!-- PANTALLA 1 -->
+<div id="screen1" class="screen active">
+  <h1>¿Quieres ser mi San Valentín? 💙</h1>
+
+  <img src="https://media.giphy.com/media/MDJ9IbxxvDUQM/giphy.gif">
+
+  <div>
+    <button id="yes">Sí 💙</button>
+    <button id="no">No</button>
+  </div>
+</div>
+
+<!-- PANTALLA 2 -->
+<div id="screen2" class="screen">
+  <h1>Gracias amorcitititito 💙</h1>
+
+  <p>
+    Gracias por ser mi novia, por todo lo que haces por mi  
+    y por hacer mis días más bonitos con solo verte sonreír.  
+    Te amo demasiado, te amo millones de galaxias 💫
+  </p>
+
+  <img src="https://media.giphy.com/media/JIX9t2j0ZTN9S/giphy.gif">
+</div>
+
+<!-- animalitos -->
+<div class="animal" style="left:5%; top:70%">🐸</div>
+<div class="animal" style="left:20%; top:30%">🐝</div>
+<div class="animal" style="left:40%; top:80%">🐸</div>
+<div class="animal" style="left:70%; top:60%">🐝</div>
+<div class="animal" style="left:85%; top:15%">🐸</div>
+
+<script>
+let scale = 1;
+
+document.getElementById("no").onclick = function () {
+  scale += 0.25;
+  document.getElementById("yes").style.transform = "scale(" + scale + ")";
+  heart();
+};
+
+document.getElementById("yes").onclick = function () {
+  document.getElementById("screen1").classList.remove("active");
+  document.getElementById("screen2").classList.add("active");
+};
+
+function heart() {
+  const h = document.createElement("div");
+  h.className = "heart";
+  h.textContent = "💙";
+  h.style.left = Math.random() * 90 + "%";
+  h.style.top = "70%";
+  document.body.appendChild(h);
+  setTimeout(() => h.remove(), 3000);
+}
+</script>
+
+</body>
+</html>
